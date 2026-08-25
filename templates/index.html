@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="美图 AI 视频处理任务控制台">
+    <title>美图 AI 视频工作台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="美图 AI 视频工作台首页">
+        <span class="brand-mark">M</span>
+        <span><strong>美图 AI</strong><small>视频工作台</small></span>
+      </a>
+      <div class="service-state"><span class="state-dot"></span><span>服务就绪</span></div>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar">
+        <section class="credential-section">
+          <div class="section-heading">
+            <div><span class="eyebrow">访问凭证</span><h2>连接开放平台</h2></div>
+            <button id="clear-credentials" class="icon-button" type="button" title="清除已保存凭证" aria-label="清除已保存凭证">×</button>
+          </div>
+          <label>Access Key<input id="access-key" type="text" autocomplete="off" spellcheck="false" placeholder="输入 Access Key"></label>
+          <label>Secret Key
+            <span class="password-field"><input id="secret-key" type="password" autocomplete="off" placeholder="输入 Secret Key"><button id="toggle-secret" type="button" title="显示或隐藏 Secret Key" aria-label="显示或隐藏 Secret Key">◉</button></span>
+          </label>
+          <p class="privacy-note">凭证仅保存在当前浏览器的此站点中，不会写入服务器配置。</p>
+        </section>
+
+        <nav class="task-nav" aria-label="任务类型">
+          <span class="eyebrow">处理能力</span>
+          <button class="capability active" type="button" data-capability="video_super_resolution"><span class="capability-icon">SR</span><span><strong>视频超清</strong><small>清晰度与细节增强</small></span></button>
+          <button class="capability" type="button" data-capability="portrait_enhancement_basic"><span class="capability-icon">PE</span><span><strong>人像增强 · 基础</strong><small>自然人像修复</small></span></button>
+          <button class="capability" type="button" data-capability="portrait_enhancement_pro"><span class="capability-icon">PX</span><span><strong>人像增强 · 极致</strong><small>高强度人像重建</small></span></button>
+        </nav>
+      </aside>
+
+      <div class="main-panel">
+        <section class="composer">
+          <div class="composer-title"><div><span class="eyebrow">新任务</span><h1 id="capability-title">视频超清</h1></div><span class="mode-chip">异步处理</span></div>
+
+          <div class="source-switch" role="tablist" aria-label="视频来源">
+            <button class="active" type="button" role="tab" data-source="url" aria-selected="true">公网 URL</button>
+            <button type="button" role="tab" data-source="file" aria-selected="false">本地文件</button>
+          </div>
+
+          <div id="url-source" class="source-panel">
+            <label class="url-label">视频地址<input id="video-url" type="url" placeholder="https://example.com/video.mp4" spellcheck="false"></label>
+            <p>地址必须能被美图服务器直接访问。支持 MP4、MOV 容器。</p>
+          </div>
+
+          <div id="file-source" class="source-panel hidden">
+            <div class="upload-placeholder">
+              <span class="upload-symbol">↑</span>
+              <strong>本地文件直传待联调</strong>
+              <p>需要使用真实账号和最终部署域验证上传策略与对象存储 CORS 后启用。</p>
+            </div>
+          </div>
+
+          <div class="parameter-grid" id="basic-parameters">
+            <label>增强强度 <span id="assign-value">80</span><input id="assign-degree" type="range" min="0" max="100" value="80"></label>
+            <label>锐化强度 <span id="sharp-value">5</span><input id="sharp-degree" type="range" min="0" max="10" value="5"></label>
+            <label>超分倍率<input id="sr-rate" type="number" min="1" step="0.1" value="1"></label>
+          </div>
+          <div class="parameter-grid hidden" id="pro-parameters">
+            <label>模型版本<select id="pro-version"><option value="v1">v1</option></select></label>
+            <label>增强强度 <span id="pro-assign-value">60</span><input id="pro-assign-degree" type="range" min="0" max="100" value="60"></label>
+            <label>超分模式<input id="sr-mode" type="number" min="1" step="0.1" value="1"></label>
+          </div>
+
+          <button id="submit-task" class="primary-button" type="button"><span>提交任务</span><span aria-hidden="true">→</span></button>
+          <div id="form-message" class="form-message hidden" role="alert"></div>
+        </section>
+
+        <section class="activity">
+          <div class="activity-header"><div><span class="eyebrow">任务活动</span><h2>近期处理</h2></div><button id="clear-history" class="text-button" type="button">清空记录</button></div>
+          <div id="active-task" class="active-task hidden" aria-live="polite"></div>
+          <div id="task-history" class="task-list"></div>
+          <div id="empty-history" class="empty-state"><span>00</span><strong>还没有处理记录</strong><p>提交第一个视频任务后，状态会显示在这里。</p></div>
+        </section>
+      </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  </body>
+</html>
